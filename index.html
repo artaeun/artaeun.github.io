@@ -38,7 +38,7 @@
 
 <section id="about">
     <h2>About</h2>
-    <p>Automation engineer with an MSc from the University of Padua. I train and evaluate vision models in PyTorch and OpenCV, and run them on hardware. I also designed and built a two-axis solar tracker, including the printed gearbox, the wiring and the Arduino firmware. I am looking for a permanent role in machine vision, machine learning, control or embedded software, in the Padova area or remote.</p>
+    <p>Automation engineer with an MSc from the University of Padua. I train and evaluate computer vision models in PyTorch and OpenCV, and run them on dedicated hardware. I designed and built a two-axis solar tracker, from the gearbox I designed and printed in 3D through to the wiring and the Arduino firmware. I am looking for a permanent role in machine vision, machine learning, control or embedded software, in the Padova area or remote.</p>
   </section>
 
 <section id="education">
@@ -46,13 +46,13 @@
 
     <article class="entry">
       <h3>MSc, Automation and Computer Engineering <span class="org">University of Padua, DEI</span></h3>
-      <p class="screen-only">Orientation in robotics and control. Main coursework: Computer Vision, Reinforcement Learning, Neural Networks and Deep Learning, Machine Learning, Digital Control, Estimation and Filtering, Convex Optimization.</p>
-      <p>Thesis: coupled activity and synaptic dynamics in recurrent neural networks. Lyapunov analysis of the joint system, multistability, and the conditions under which structure emerges from feedback alone.</p>
+      <p class="screen-only">Specialised in robotics and control, alongside work on neural networks.<br>Main coursework: Robotics, Computer Vision, Reinforcement Learning, Neural Networks and Deep Learning, Machine Learning, Digital Control, Estimation and Filtering, Convex Optimization, Modelling and Control of Electric Drives.</p>
+      <p>Thesis: Hebbian Learning Dynamics in Associative Memory models, a study of online training of Hopfield Networks.</p>
     </article>
 
     <article class="entry">
       <h3>BSc, Biomedical Engineering <span class="org">University of Padua, DEI</span></h3>
-      <p>Thesis: a wearable sensor shirt for monitoring posture and movement in occupational health and ergonomics. Piezoresistive and capacitive strain sensing, gauge factor characterisation, and bridge conditioning circuits.</p>
+      <p>Thesis: a study of bleeding-edge technologies for sensors that can be built into clothing, for robotic control and movement monitoring. Piezoresistive and capacitive strain sensing, gauge factor characterisation, and bridge conditioning circuits.</p>
     </article>
 
     <article class="entry">
@@ -62,21 +62,21 @@
 
 <section id="projects">
     <h2>Projects</h2>
-    <p class="lede screen-only">Each project has a full technical report as a PDF, the source, and the numbers that support each claim.</p>
+    <p class="lede screen-only">For each project I wrote a full technical report, published as a PDF together with the source code and the data, to document every result.</p>
 
     <article class="project">
       <h3><a href="https://github.com/artaeun/fine-grained-car-classification">Fine-Grained Car Make Classification</a></h3>
-      <p class="goal"><span>Goal</span> Tell 75 car makes apart from a single photo, where the classes differ by a badge and a bumper line.</p>
+      <p class="goal"><span>Goal</span> Tell 75 car makes apart from a single photo, and identify the model from the styling details.</p>
       <p class="metric"><span>Result</span> 87.55% top-1 on CompCars, 4.65 points above the published OverFeat baseline.</p>
-      <p>Five CNN architectures compared on 30,955 images across 75 makes and 431 models, from a CNN trained from scratch through ResNet50, EfficientNet-B0, and a Squeeze-and-Excitation variant, up to a hierarchical multi-task model with a shared backbone and dual heads. The auxiliary model-recognition task acts as a regularizer on the make head. EfficientNet-B0 reaches 844 images per second against ResNet50's 411, at a sixth of the parameters.</p>
+      <p>Five CNN architectures built and compared on 30,955 images across 75 makes and 431 models: a CNN trained from scratch, ResNet50 and EfficientNet-B0 pretrained on ImageNet with heads I rewrote, a Squeeze-and-Excitation variant, and a hierarchical multi-task model with a shared backbone and two heads. The auxiliary model-recognition task acts as a regularizer on the head that predicts the make. EfficientNet-B0 reaches 844 images per second against ResNet50's 411, at a sixth of the parameters.</p>
       <p class="stack">PyTorch, torchvision, CUDA, transfer learning, attention, multi-task learning</p>
     </article>
 
     <article class="project">
       <h3><a href="https://github.com/artaeun/weather-classification-svm">Weather Classification with Engineered Features and SVM</a></h3>
-      <p class="goal"><span>Goal</span> Classify weather from a photo without deep learning, then find out how far the feature design travels.</p>
-      <p class="metric"><span>Result</span> 96.04% on MWD, and the same descriptor holds at 90.6% on a differently distributed dataset.</p>
-      <p>The pipeline is fully classical: hand-engineered colour and Difference-of-Gaussian descriptors, 1562 dimensions reduced to 200 by PCA, and a GridSearch-tuned SVM. In the cross-dataset study the same feature design, carried to a differently distributed dataset with the classifier refit, holds up at 90.6%. That number says how far a colour-specialised descriptor carries outside the dataset it was designed on. The fitted models ship, so the classifier runs without downloading anything.</p>
+      <p class="goal"><span>Goal</span> Classify weather from a photo without deep learning, and measure how far feature engineering alone gets you.</p>
+      <p class="metric"><span>Result</span> 96.04% accuracy on MWD, and the same descriptor reaches 90.6% on a differently distributed dataset the models were never tuned for.</p>
+      <p>The approach is fully classical: hand-engineered colour and Difference-of-Gaussian descriptors, PCA for dimensionality reduction, and a GridSearch-tuned SVM. In the cross-dataset study the same features, carried to a differently distributed dataset with only the classifier refit, reach 90.6%. That number says how far a colour-based descriptor holds outside the dataset it was designed on. The trained models ship complete and ready to use in the repository.</p>
       <p class="stack">scikit-learn, OpenCV, PCA, SVM, feature engineering</p>
     </article>
 
@@ -84,24 +84,24 @@
       <h3><a href="https://github.com/artaeun/deep-rl-snake">Deep Reinforcement Learning for Snake</a></h3>
       <p class="goal"><span>Goal</span> Learn Snake from sparse rewards, and measure how much observability and reward design change the result.</p>
       <p class="metric"><span>Result</span> 196% higher mean reward than the heuristic baseline, and the agent with a 5x5 view scored above the agent that sees the whole board.</p>
-      <p>PPO agents on a custom Gymnasium environment, compared under full and partial observability and across three reward designs. The agent restricted to a 5x5 window around its own head outperformed the agent that could see the whole board, and it is the only one that ever completes a board. The step-penalty variant shows reward hacking: integrated over the horizon, the penalty exceeded two fruit rewards, so dying immediately became optimal, and the agent learned to do it.</p>
+      <p>PPO agents on a custom Gymnasium environment, compared under full and partial observability and across three reward designs. The agent restricted to a 5x5 window around its own head outperformed the agent that could see the whole board, and it is the only one that ever completes a board. The step-penalty variant shows reward hacking: integrated over the horizon, the penalty exceeded two fruit rewards, so dying immediately became optimal, and the agent converged on exactly that until the reward function was tuned.</p>
       <p class="stack">PyTorch, Stable-Baselines3, Gymnasium, PPO, reward shaping, CUDA</p>
     </article>
 
     <article class="project">
-      <h3><a href="https://github.com/artaeun/sunflower-solar-tracker">Sunflower: a Two-Axis Solar Tracker</a></h3>
+      <h3><a href="https://github.com/artaeun/sunflower-solar-tracker">Sunflower: a Two-Axis Robotic Solar Tracker</a></h3>
       <p class="goal"><span>Goal</span> Point a solar array at the brightest light in the room, using a sensor with no fixed reference to regulate against.</p>
-      <p class="metric"><span>Result</span> A working two-axis tracker built from parts I already had. I designed the gears, the body and the control law.</p>
-      <p>A solar-tracking robot made almost entirely from parts already in storage. I designed the printed body and the spur gearbox in Fusion and OpenSCAD, and built the electronics around an Arduino Nano and an L298N H-bridge. The controller is a closed-loop hill-climbing search on the measured luminosity. I chose it because the sensor has no fixed setpoint for a PID to regulate against. The first gearbox stalled the motors and the analogue front end failed under soldering. The report describes both failures and what I changed in the design after each one.</p>
-      <p class="stack">Arduino, C++, control theory, Autodesk Fusion, OpenSCAD, FDM, sensor calibration</p>
+      <p class="metric"><span>Result</span> The two-axis tracker works. I designed the gears, the body and the control law, printing more than 90% of the body in 3D and adapting parts I already had.</p>
+      <p>I designed the body and the spur gearbox in Fusion and OpenSCAD and printed them in FDM on a custom Ender 3, whose firmware, sensors, mainboard and motors I had already modified myself for tighter tolerances and better print quality. The electronics are an Arduino Nano and an L298N H-bridge. The closed-loop controller is a hill-climbing search on the measured luminosity. I chose it because the sensor has no fixed setpoint for a PID to regulate against. The sensor is the solar panels themselves: I linearise the voltage curve they produce under different light sources and use it as the index of available light. The first gearbox stalled the motors and the analogue front end then failed under soldering, which forced a simpler approach to finish the project. The report describes both failures and the design changes they forced. The project is now being revised and moved to STM32 processors, with a remade mainboard and the original gearbox reimplemented.</p>
+      <p class="stack">Arduino, C++, control theory, Autodesk Fusion, OpenSCAD, FDM, sensor calibration, STM32</p>
     </article>
 
     <article class="project">
       <h3><a href="https://github.com/artaeun/IBM-UniPD">IBM-UniPD</a></h3>
       <p class="goal"><span>Goal</span> Give a degree course one place to find its guides, exam dates, past papers and deadlines.</p>
-      <p class="metric"><span>Result</span> 55 stars and 8 forks, maintained for six years and still used by students.</p>
-      <p>A resource repository for Ingegneria Biomedica at the University of Padua: guides, exam dates, past papers, deadlines. Built while I was Student Representative, alongside a Discord server for the course. Both are still running and students still use them, years after my term ended.</p>
-      <p class="stack">Community maintenance, documentation, MATLAB</p>
+      <p class="metric"><span>Result</span> 55 stars and 8 forks, over more than six years of working with the biomedical engineering students at Padua.</p>
+      <p>A resource repository for Ingegneria Biomedica at the University of Padua: guides, exam dates, past papers, deadlines, useful links and collections of exercises, alongside running the online community around it. Built while I was Student Representative, together with the Discord server for the course. Both are still running and students still use them, years after my term ended. Some of the guides, whole courses on Python among them, I wrote myself for the community to use.</p>
+      <p class="stack">Community maintenance, documentation, MATLAB, Python</p>
     </article>
   </section>
 
@@ -115,11 +115,11 @@
       </div>
       <div>
         <h3>Engineering and hardware</h3>
-        <p>C and C++ on microcontrollers (Arduino Nano, AVR): ADC sampling, PWM motor control through an L298N H-bridge, serial debugging. Control systems, digital control, state estimation and filtering, signal processing, sensor calibration. Autodesk Fusion, OpenSCAD, FDM design for manufacturability, Marlin firmware configured, built and flashed for a modified Ender 3. TIG and laser welding, electrical and thermal testing.</p>
+        <p>C and C++ on microcontrollers (Arduino Nano, AVR): ADC sampling, PWM motor control through an L298N H-bridge, serial debugging. Control systems, digital control, state estimation and filtering, signal processing, sensor calibration. Autodesk Fusion, OpenSCAD, FDM design for manufacturability, Marlin firmware built and flashed for a modified Ender 3. Fabrication, TIG and laser welding, electrical and thermal testing of heating elements.</p>
       </div>
       <div>
         <h3>Infrastructure</h3>
-        <p>Linux, Bash, Git, Docker, Apptainer, SLURM and HPC job orchestration, Weights &amp; Biases, uv, LaTeX. Reproducibility practice: controlled ablations, containerised environments, documented run artefacts.</p>
+        <p>Linux, Bash, Git, Docker, Apptainer, SLURM and HPC job orchestration, Weights &amp; Biases, uv, scoop, LaTeX, test suites and dependency management. Reproducibility practice: controlled ablations, containerised environments, documented run artefacts.</p>
       </div>
       <div>
         <h3>Programming languages</h3>
@@ -127,7 +127,7 @@
       </div>
       <div>
         <h3>Spoken languages</h3>
-        <p>Italian, native. English, C2: my master's was taught and completed entirely in English, and I work in it every day, written and spoken.</p>
+        <p>Italian, native. English, C2: my master's was taught entirely in English, and I work in it every day.</p>
       </div>
       </div>
   </section>
@@ -137,7 +137,7 @@
 <section id="interests" class="screen-only">
     <h2>Interests</h2>
     <p>I rebuilt a Creality Ender 3 into something considerably better than it was: hardware upgrades, a custom Marlin firmware build flashed over UART, and a slicer profile tuned for functional PETG parts at tight tolerances. That machine is why the Sunflower gearbox exists at all, and it is where most of my design-for-manufacturability instinct came from.</p>
-    <p>Gaming, especially games like Factorio, Satisfactory and Shenzhen I/O, which besides being very stimulating interactive puzzles are also good exercises in throughput and bottleneck optimisation. I play the piano, still badly but I enjoy it, and now and then I draw, by hand or digitally.</p>
+    <p>Tinkering with technology. There is always a project running in the background, whether it is electronics, automation (the house included), or a piece of software or a web app I want to see exist and could not find out there.<br><br>Then gaming, especially Factorio, Satisfactory and Shenzhen I/O, which besides being very stimulating interactive puzzles are good exercises in throughput and bottleneck optimisation. I play the piano, still badly but I enjoy it, and now and then I draw, by hand or digitally.</p>
   </section>
 
 </main>
