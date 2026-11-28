@@ -268,7 +268,7 @@ footer { padding: 2rem 0 3.5rem; color: var(--muted); font-size: 0.83rem; }
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     width: 210mm;
-    padding: 12mm 14mm 8mm;
+    padding: 11mm 14mm 6mm;
   }
 
   .wrap { max-width: none; width: auto; padding: 0; margin: 0; }
@@ -290,7 +290,7 @@ footer { padding: 2rem 0 3.5rem; color: var(--muted); font-size: 0.83rem; }
   /* One column, in document order. A printed sheet fragments predictably this way;
      a grid container does not. */
   main { display: block; }
-  section { display: block; padding: 10pt 0 0; }
+  section { display: block; padding: 8pt 0 0; }
   main section { border-top: 0 !important; }
   main section:first-of-type { padding-top: 0; }
 
