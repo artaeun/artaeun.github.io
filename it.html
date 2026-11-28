@@ -67,14 +67,14 @@
     <article class="project">
       <h3><a href="https://github.com/artaeun/fine-grained-car-classification">Classificazione fine-grained di marche auto</a></h3>
       <p class="goal"><span>Obiettivo</span> Distinguere 75 marche automobilistiche da una sola fotografia e identificarne il modello dai dettagli estetici.</p>
-      <p class="metric"><span>Risultato</span> 87,55% di accuratezza top-1 su CompCars, 4,65 punti sopra la baseline OverFeat pubblicata con CompCars.</p>
+      <p class="metric"><span>Risultato</span> 87,55% di accuratezza top-1 su CompCars, 4,65 punti sopra la baseline OverFeat pubblicata con il dataset.</p>
       <p>Cinque architetture CNN sono state costruite, e messe a confronto su 30.955 immagini, 75 marche e 431 modelli. Una CNN addestrata da zero, ResNet50 ed EfficientNet-B0 pre-addestrate su ImageNet con head riscritti da me, una variante con blocchi Squeeze-and-Excitation e un modello gerarchico multi-task con backbone condiviso e due head. Il compito ausiliario di riconoscimento del modello agisce da regolarizzatore sull'head che predice la marca. EfficientNet-B0 raggiunge 844 immagini al secondo contro le 411 di ResNet50, con un sesto dei parametri.</p>
       <p class="stack">PyTorch, torchvision, CUDA, transfer learning, meccanismi di attenzione, multi-task learning</p>
     </article>
 
     <article class="project">
       <h3><a href="https://github.com/artaeun/weather-classification-svm">Classificazione meteo con feature engineering e SVM</a></h3>
-      <p class="goal"><span>Obiettivo</span> Classificare le condizioni meteo da una fotografia senza deep learning e misurare fin dove si arriva con la sola feature engineering.</p>
+      <p class="goal"><span>Obiettivo</span> Classificare il meteo da una fotografia senza deep learning, con la sola feature engineering.</p>
       <p class="metric"><span>Risultato</span> 96,04% di accuratezza su MWD, e lo stesso descrittore ottiene il 90,6% su un dataset con distribuzione diversa per cui i modelli non erano stati ottimizzati.</p>
       <p>Approccio classico: descrittori di colore e Difference-of-Gaussian progettati a mano, PCA per riduzione dimensionale delle feature, SVM ottimizzata con GridSearch. Nello studio cross-dataset le stesse feature, portate su un dataset con distribuzione diversa riaddestrando solo il classificatore, arrivano al 90,6%. Questo risultato mostra quanto regge un descrittore basato sul colore fuori dal dataset per cui è stato progettato. I modelli addestrati completi e pronti per essere usati sono inclusi nel repository.</p>
       <p class="stack">scikit-learn, OpenCV, PCA, SVM, feature engineering</p>
@@ -83,14 +83,14 @@
     <article class="project">
       <h3><a href="https://github.com/artaeun/deep-rl-snake">Deep Reinforcement Learning per Snake</a></h3>
       <p class="goal"><span>Obiettivo</span> Imparare a giocare a Snake con ricompense sparse e misurare l'effetto dell'osservabilità e del reward design.</p>
-      <p class="metric"><span>Risultato</span> +196% di ricompensa media rispetto alla baseline euristica. L'agente con finestra 5x5 supera quello che vede tutta la griglia.</p>
+      <p class="metric"><span>Risultato</span> +196% di ricompensa media guadagnata rispetto alla baseline euristica. L'agente con finestra 5x5 supera quello che vede tutta la griglia.</p>
       <p>Agenti PPO su un ambiente Gymnasium sviluppato da zero, confrontati in osservabilità completa e parziale e su tre diverse funzioni di ricompensa. L'agente limitato a una finestra 5x5 attorno alla testa del serpente supera quello che osserva l'intera griglia ed è l'unico a riempirla tutta. Nella variante con penalità per passo compare il reward hacking: integrata sull'orizzonte temporale, la penalità supera il valore di due frutti, la policy ottima diventa morire subito e l'agente converge proprio su quella finché non viene fine tunata la funzione di ricompensa.</p>
       <p class="stack">PyTorch, Stable-Baselines3, Gymnasium, PPO, reward shaping, CUDA</p>
     </article>
 
     <article class="project">
       <h3><a href="https://github.com/artaeun/sunflower-solar-tracker">Sunflower: inseguitore robotico solare a due assi</a></h3>
-      <p class="goal"><span>Obiettivo</span> Orientare un pannello solare verso la sorgente luminosa più intensa, con un sensore che non fornisce un riferimento fisso per la regolazione.</p>
+      <p class="goal"><span>Obiettivo</span> Orientare un pannello solare verso la luce più intensa, con un sensore privo di riferimento fisso da inseguire.</p>
       <p class="metric"><span>Risultato</span> L'inseguitore a due assi funziona. Ho progettato ingranaggi, corpo e legge di controllo, e stampato in 3D più del 90% del corpo.</p>
       <p>Ho progettato corpo e riduttore a ingranaggi cilindrici in Fusion e OpenSCAD, e li ho stampati in 3D con tecnologia FDM su una custom Ender 3 (firmware, sensori, scheda madre, motori, modificati da me in precedenza per migliorare tolleranze e qualità di stampa). L'elettronica usa un Arduino Nano e un ponte H L298N. Il controllo ad anello chiuso è una ricerca hill-climbing sulla luminosità misurata. Ho scelto questa ricerca perché il sensore non fornisce un riferimento fisso da inseguire, e un PID non avrebbe alcun errore da annullare. Il sensore sono i pannelli solari stessi: linearizzo la curva di tensione che generano davanti a sorgenti di luce diverse e la uso come indice della luce disponibile. Il primo riduttore mandava i motori in stallo e lo stadio analogico poi si è guastato in fase di saldatura, dovendo quindi prendere un approccio più semplice per finire il progetto. La relazione documenta entrambi i guasti e le modifiche di progetto che hanno reso necessarie. Il progetto attualmente è in fase di revisione e transizione a processori STM32, assieme a un remake della scheda madre e alla re-implementazione del riduttore iniziale.</p>
       <p class="stack">Arduino, C++, teoria del controllo, Autodesk Fusion, OpenSCAD, stampa FDM, calibrazione sensori, STM32</p>
@@ -99,7 +99,7 @@
     <article class="project">
       <h3><a href="https://github.com/artaeun/IBM-UniPD">IBM-UniPD</a></h3>
       <p class="goal"><span>Obiettivo</span> Raccogliere in un unico punto, per gli studenti del corso di laurea, guide, date degli appelli, temi d'esame degli anni precedenti e scadenze.</p>
-      <p class="metric"><span>Risultato</span> 55 stelle e 8 fork su più di 6 anni di collaborazioni con gli studenti UniPD del corso di Biomedica.</p>
+      <p class="metric"><span>Risultato</span> 55 stelle e 8 fork, in sei anni con gli studenti di Biomedica a UniPD.</p>
       <p>Repository di risorse per Ingegneria Biomedica all'Università di Padova: guide, date degli appelli, temi d'esame degli anni precedenti, scadenze, link utili, raccolte di esercizi, assieme al mantenimento della community online collegata ad esso. Nato durante il mio mandato di Rappresentante degli Studenti assieme al server Discord del corso. Entrambi sono ancora attivi e in uso, molti anni dopo la fine del mandato. Alcune guide intere sui corsi di Python condivise sono state realizzate per intero da me perché la community ne usufruisse.</p>
       <p class="stack">Gestione della community, documentazione, MATLAB, Python</p>
     </article>
