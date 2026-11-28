@@ -68,7 +68,7 @@
       <h3><a href="https://github.com/artaeun/fine-grained-car-classification">Classificazione fine-grained di marche auto</a></h3>
       <p class="goal"><span>Obiettivo</span> Distinguere 75 marche automobilistiche da una sola fotografia e identificarne il modello dai dettagli estetici.</p>
       <p class="metric"><span>Risultato</span> 87,55% di accuratezza top-1 su CompCars, 4,65 punti sopra la baseline OverFeat pubblicata con CompCars.</p>
-      <p>Cinque architetture CNN sono state costruite, e messe a confronto su 30.955 immagini, 75 marche e 431 modelli. Una CNN addestrata da zero, ResNet50 custom-made, EfficientNet-B0 custom-made, una variante con blocchi Squeeze-and-Excitation e un modello gerarchico multi-task con backbone condiviso e due heads. Il compito ausiliario di riconoscimento del modello agisce da regolarizzatore sull'head che predice la marca. EfficientNet-B0 raggiunge 844 immagini al secondo contro le 411 di ResNet50, con un sesto dei parametri.</p>
+      <p>Cinque architetture CNN sono state costruite, e messe a confronto su 30.955 immagini, 75 marche e 431 modelli. Una CNN addestrata da zero, ResNet50 ed EfficientNet-B0 pre-addestrate su ImageNet con head riscritti da me, una variante con blocchi Squeeze-and-Excitation e un modello gerarchico multi-task con backbone condiviso e due head. Il compito ausiliario di riconoscimento del modello agisce da regolarizzatore sull'head che predice la marca. EfficientNet-B0 raggiunge 844 immagini al secondo contro le 411 di ResNet50, con un sesto dei parametri.</p>
       <p class="stack">PyTorch, torchvision, CUDA, transfer learning, meccanismi di attenzione, multi-task learning</p>
     </article>
 
