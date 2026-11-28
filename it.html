@@ -38,7 +38,7 @@
 
 <section id="about">
     <h2>Profilo</h2>
-    <p>Automation engineer con laurea magistrale all'Università di Padova. Addestro e valuto modelli di computer vision con PyTorch e OpenCV, e li faccio girare sull'hardware dedicato. Ho progettato e costruito un inseguitore solare a due assi, a partire dal riduttore realizzato e poi stampato in 3D, fino al cablaggio e al firmware su Arduino. Sto cercando un posto a tempo indeterminato in computer vision, machine learning, controlli automatici o software embedded, a Padova e dintorni oppure da remoto.</p>
+    <p>Automation engineer con laurea magistrale all'Università di Padova. Addestro e valuto modelli di computer vision con PyTorch e OpenCV, e li faccio girare sull'hardware dedicato. Ho progettato e costruito un inseguitore solare a due assi, dal riduttore stampato in 3D al cablaggio e al firmware su Arduino. Sto cercando un posto a tempo indeterminato in computer vision, machine learning, controlli automatici o software embedded, a Padova e dintorni oppure da remoto.</p>
   </section>
 
 <section id="education">
@@ -52,7 +52,7 @@
 
     <article class="entry">
       <h3>Laurea Triennale in Ingegneria Biomedica <span class="org">Università di Padova, DEI</span></h3>
-      <p>Tesi: studio di tecnologie bleeding-edge per la produzione di sensori che si possono integrare in abiti per controlli robotici e monitoraggio di movimento. Sensori di deformazione piezoresistivi e capacitivi, caratterizzazione del gauge factor e circuiti di condizionamento a ponte.</p>
+      <p>Tesi: studio di tecnologie bleeding-edge per la produzione di sensori che si possono integrare in abiti per controlli robotici e monitoraggio di movimento, fino a un filo di lino su cui è stampato inchiostro al carbonio. Sensori di deformazione piezoresistivi e capacitivi, caratterizzazione del gauge factor e circuiti di condizionamento a ponte.</p>
     </article>
 
     <article class="entry">
@@ -91,7 +91,7 @@
     <article class="project">
       <h3><a href="https://github.com/artaeun/sunflower-solar-tracker">Sunflower: inseguitore robotico solare a due assi</a></h3>
       <p class="goal"><span>Obiettivo</span> Orientare un pannello solare verso la sorgente luminosa più intensa, con un sensore che non fornisce un riferimento fisso per la regolazione.</p>
-      <p class="metric"><span>Risultato</span> L'inseguitore a due assi funziona. Ho progettato ingranaggi, corpo e legge di controllo, stampando in 3D più del 90% del body e adattando componenti che avevo già.</p>
+      <p class="metric"><span>Risultato</span> L'inseguitore a due assi funziona. Ho progettato ingranaggi, corpo e legge di controllo, e stampato in 3D più del 90% del corpo.</p>
       <p>Ho progettato corpo e riduttore a ingranaggi cilindrici in Fusion e OpenSCAD, e li ho stampati in 3D con tecnologia FDM su una custom Ender 3 (firmware, sensori, scheda madre, motori, modificati da me in precedenza per migliorare tolleranze e qualità di stampa). L'elettronica usa un Arduino Nano e un ponte H L298N. Il controllo ad anello chiuso è una ricerca hill-climbing sulla luminosità misurata. Ho scelto questa ricerca perché il sensore non fornisce un riferimento fisso da inseguire, e un PID non avrebbe alcun errore da annullare. Il sensore sono i pannelli solari stessi: linearizzo la curva di tensione che generano davanti a sorgenti di luce diverse e la uso come indice della luce disponibile. Il primo riduttore mandava i motori in stallo e lo stadio analogico poi si è guastato in fase di saldatura, dovendo quindi prendere un approccio più semplice per finire il progetto. La relazione documenta entrambi i guasti e le modifiche di progetto che hanno reso necessarie. Il progetto attualmente è in fase di revisione e transizione a processori STM32, assieme a un remake della scheda madre e alla re-implementazione del riduttore iniziale.</p>
       <p class="stack">Arduino, C++, teoria del controllo, Autodesk Fusion, OpenSCAD, stampa FDM, calibrazione sensori, STM32</p>
     </article>
@@ -127,7 +127,7 @@
       </div>
       <div>
         <h3>Lingue</h3>
-        <p>Italiano, madrelingua. Inglese, C2: la laurea magistrale era tutta in inglese, e lo scrivo e lo parlo ogni giorno.</p>
+        <p>Italiano, madrelingua. Inglese, C2: la laurea magistrale era tutta in inglese, e lo uso ogni giorno.</p>
       </div>
       </div>
   </section>

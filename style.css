@@ -290,11 +290,11 @@ footer { padding: 2rem 0 3.5rem; color: var(--muted); font-size: 0.83rem; }
   /* One column, in document order. A printed sheet fragments predictably this way;
      a grid container does not. */
   main { display: block; }
-  section { display: block; padding: 8pt 0 0; }
+  section { display: block; padding: 7pt 0 0; }
   main section { border-top: 0 !important; }
   main section:first-of-type { padding-top: 0; }
 
-  .skillgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; row-gap: 3pt; }
+  .skillgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; row-gap: 2pt; }
   .skillgrid > div { break-inside: avoid; }
 
 

@@ -38,7 +38,7 @@
 
 <section id="about">
     <h2>About</h2>
-    <p>Automation engineer with an MSc from the University of Padua. I train and evaluate computer vision models in PyTorch and OpenCV, and run them on dedicated hardware. I designed and built a two-axis solar tracker, from the gearbox I designed and printed in 3D through to the wiring and the Arduino firmware. I am looking for a permanent role in machine vision, machine learning, control or embedded software, in the Padova area or remote.</p>
+    <p>Automation engineer with an MSc from the University of Padua. I train and evaluate computer vision models in PyTorch and OpenCV, and run them on dedicated hardware. I designed and built a two-axis solar tracker, from the 3D-printed gearbox to the wiring and the Arduino firmware. I am looking for a permanent role in machine vision, machine learning, control or embedded software, in the Padova area or remote.</p>
   </section>
 
 <section id="education">
@@ -52,7 +52,7 @@
 
     <article class="entry">
       <h3>BSc, Biomedical Engineering <span class="org">University of Padua, DEI</span></h3>
-      <p>Thesis: a study of bleeding-edge technologies for sensors that can be built into clothing, for robotic control and movement monitoring. Piezoresistive and capacitive strain sensing, gauge factor characterisation, and bridge conditioning circuits.</p>
+      <p>Thesis: a study of bleeding-edge technologies for sensors that can be built into clothing, for robotic control and movement monitoring, down to a linen thread printed with carbon ink. Piezoresistive and capacitive strain sensing, gauge factor characterisation, and bridge conditioning circuits.</p>
     </article>
 
     <article class="entry">
@@ -91,7 +91,7 @@
     <article class="project">
       <h3><a href="https://github.com/artaeun/sunflower-solar-tracker">Sunflower: a Two-Axis Robotic Solar Tracker</a></h3>
       <p class="goal"><span>Goal</span> Point a solar array at the brightest light in the room, using a sensor with no fixed reference to regulate against.</p>
-      <p class="metric"><span>Result</span> The two-axis tracker works. I designed the gears, the body and the control law, printing more than 90% of the body in 3D and adapting parts I already had.</p>
+      <p class="metric"><span>Result</span> The two-axis tracker works. I designed the gears, the body and the control law, and printed more than 90% of the body in 3D.</p>
       <p>I designed the body and the spur gearbox in Fusion and OpenSCAD and printed them in FDM on a custom Ender 3, whose firmware, sensors, mainboard and motors I had already modified myself for tighter tolerances and better print quality. The electronics are an Arduino Nano and an L298N H-bridge. The closed-loop controller is a hill-climbing search on the measured luminosity. I chose it because the sensor has no fixed setpoint for a PID to regulate against. The sensor is the solar panels themselves: I linearise the voltage curve they produce under different light sources and use it as the index of available light. The first gearbox stalled the motors and the analogue front end then failed under soldering, which forced a simpler approach to finish the project. The report describes both failures and the design changes they forced. The project is now being revised and moved to STM32 processors, with a remade mainboard and the original gearbox reimplemented.</p>
       <p class="stack">Arduino, C++, control theory, Autodesk Fusion, OpenSCAD, FDM, sensor calibration, STM32</p>
     </article>
